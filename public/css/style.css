@@ -357,6 +357,11 @@ body {
 /* ---------- Formulir ---------- */
 .main-content form:not(.d-inline):not(.row) {
     max-width: 640px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 6px 20px rgba(15, 39, 71, 0.08);
 }
 .form-label {
     font-weight: 600;
@@ -550,7 +555,6 @@ body {
         justify-content: center;
         text-align: center;
     }
-
     .main-content form:not(.d-inline):not(.row) {
         max-width: 100%;
     }

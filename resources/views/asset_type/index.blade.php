@@ -1,7 +1,7 @@
 <x-layout>
     <h1 class="h3 mb-3">Tipe Aset</h1>
     <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('Asset_type.create') }}" class="btn btn-primary">Tambah</a>
+        <a href="{{ route('asset-types.create') }}" class="btn btn-primary">Tambah</a>
     </div>
     <div class="table-responsive">
         <table class="table table-striped align-middle bg-white">

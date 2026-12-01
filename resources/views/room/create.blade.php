@@ -1,5 +1,4 @@
 <x-layout title="Input Data Ruangan">
-    <h1 class="h3 mb-3">Input Data Ruangan</h1>
 
     @if ($errors->any())
     <div class="alert alert-danger">
@@ -11,6 +10,7 @@
     </div>
     @endif
     <form method="POST" action="{{ route('rooms.store') }}">
+        <h1 class="h3 mb-3">Input Data Ruangan</h1>
         @csrf
         @include('room._form', ['room' => null])
     </form>

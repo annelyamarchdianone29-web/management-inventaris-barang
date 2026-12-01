@@ -50,7 +50,8 @@ class AssetController extends Controller
      */
     public function edit(Asset $asset)
     {
-        return view('asset.edit', compact('asset'));
+        $types = AssetType::all();
+        return view('asset.edit', compact('asset', 'types'));
     }
 
     /**
