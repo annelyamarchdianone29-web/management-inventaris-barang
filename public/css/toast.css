@@ -1,0 +1,68 @@
+/* ===== Popup notifikasi berbentuk card ===== */
+.toast-stack {
+  position: fixed; top: 1.25rem; right: 1.25rem; z-index: 2000;
+  display: flex; flex-direction: column; gap: .75rem;
+  width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.toast-stack .toast-card {
+  pointer-events: auto;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-start; gap: .8rem;
+  background: #fff; color: var(--ink, #1c2733);
+  border: 1px solid var(--line, #d8e0ea);
+  border-radius: .75rem;
+  padding: .95rem 2.6rem .95rem .95rem;
+  box-shadow: 0 12px 32px rgba(15, 39, 71, .22);
+  animation: toast-in .28s cubic-bezier(.2,.8,.2,1);
+  transition: opacity .25s, transform .25s;
+}
+.toast-card.toast-out { opacity: 0; transform: translateX(24px); }
+
+.toast-card .toast-icon {
+  flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; font-weight: 700; line-height: 1;
+}
+.toast-card .toast-body { min-width: 0; font-size: .9rem; }
+.toast-card .toast-title { display: block; font-weight: 700; margin-bottom: .1rem; }
+.toast-card .toast-text { color: #44566c; word-break: break-word; }
+.toast-card ul { margin: .1rem 0 0; padding-left: 1.05rem; color: #44566c; }
+.toast-card li + li { margin-top: .15rem; }
+
+.toast-card .btn-close {
+  position: absolute; top: .6rem; right: .6rem;
+  padding: .4rem; font-size: .65rem; opacity: .5;
+}
+.toast-card .btn-close:hover { opacity: 1; }
+
+/* garis waktu di bawah card */
+.toast-card .toast-bar {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  transform-origin: left; animation: toast-bar linear forwards;
+}
+.toast-card:hover .toast-bar { animation-play-state: paused; }
+
+.toast-success { border-top: 3px solid #2f8f5b; }
+.toast-success .toast-icon { background: #e1f3e8; color: #17603a; }
+.toast-success .toast-title { color: #17603a; }
+.toast-success .toast-bar { background: #2f8f5b; }
+
+.toast-danger { border-top: 3px solid #b3261e; }
+.toast-danger .toast-icon { background: #fdecea; color: #b3261e; }
+.toast-danger .toast-title { color: #8a1f19; }
+.toast-danger .toast-bar { background: #b3261e; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(24px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* HP: card di tengah atas */
+@media (max-width: 575.98px) {
+  .toast-stack { top: .75rem; right: 50%; transform: translateX(50%); }
+}
+
+/* Pesan di bawah kolom disembunyikan saat sudah tampil di popup (kolom tetap bergaris merah) */
+body.has-toast .invalid-feedback { display: none !important; }
